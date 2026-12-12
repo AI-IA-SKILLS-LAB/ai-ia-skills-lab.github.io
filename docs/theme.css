@@ -1,0 +1,28 @@
+@font-face{font-family:"Thmanyah Local Sans";src:local("thmanyah sans Regular"),local("thmanyahsans-Regular");font-style:normal;font-weight:400;font-display:swap;}
+@font-face{font-family:"Thmanyah Local Sans";src:local("thmanyah sans Medium"),local("thmanyahsans-Medium");font-style:normal;font-weight:500;font-display:swap;}
+@font-face{font-family:"Thmanyah Local Sans";src:local("thmanyah sans Bold"),local("thmanyahsans-Bold");font-style:normal;font-weight:700;font-display:swap;}
+@font-face{font-family:"Thmanyah Local Sans";src:local("thmanyah sans Black"),local("thmanyahsans-Black");font-style:normal;font-weight:900;font-display:swap;}
+@font-face{font-family:"Thmanyah Local Display";src:local("thmanyah serif display Regular"),local("thmanyahserifdisplay-Regular");font-style:normal;font-weight:400;font-display:swap;}
+@font-face{font-family:"Thmanyah Local Display";src:local("thmanyah serif display Medium"),local("thmanyahserifdisplay-Medium");font-style:normal;font-weight:500;font-display:swap;}
+@font-face{font-family:"Thmanyah Local Display";src:local("thmanyah serif display Bold"),local("thmanyahserifdisplay-Bold");font-style:normal;font-weight:700;font-display:swap;}
+@font-face{font-family:"Thmanyah Local Display";src:local("thmanyah serif display Black"),local("thmanyahserifdisplay-Black");font-style:normal;font-weight:900;font-display:swap;}
+/* Local fonts only: no redistribution. Noto is the established web fallback. */
+:root{--sans:"Thmanyah Local Sans","Noto Sans Arabic",Arial,sans-serif;--serif:"Thmanyah Local Display","Noto Naskh Arabic",var(--sans)}
+body{font-family:var(--sans)}
+h1,h2,h3{font-family:var(--serif)}
+/* Home: green on the right, a softer shade to the left, with original vector. */
+.hero#home{background:linear-gradient(to left,#123D30 0%,#123D30 48%,#254F42 78%,#3D6255 100%)}
+.hero#home .art{isolation:isolate}
+.hero#home h1 em{color:#B69A60;text-decoration:none}
+.hero#home .hero-inner>div:first-child{min-width:0}
+.top .links a{position:relative;border-bottom:2px solid transparent;transition:border-color .18s,color .18s}
+.top .links a:hover,.top .links a[aria-current="location"]{border-bottom-color:#B69A60;color:#123D30}
+.top .links a:focus-visible{outline-offset:3px}
+/* Consistent page trail without adding another screen or changing content. */
+.page-trail{width:min(1320px,88%);margin:0 auto;padding:11px 0;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font:400 13px/1.75 var(--sans);color:#303432;border-top:1px solid #ded9cb}
+.page-trail a{color:#123D30;text-decoration:underline;text-underline-offset:3px;font:inherit}
+.page-trail .trail-sep{color:#816c43;user-select:none}
+.page-trail [aria-current="page"]{font-weight:500;color:#303432}
+@media(max-width:720px){.hero#home{background:linear-gradient(155deg,#123D30 0%,#123D30 48%,#2B5547 100%)}.page-trail{width:90%;font-size:12px;padding:9px 0;gap:4px 8px}.top .links a{border-bottom:0;border-inline-start:2px solid transparent;padding-inline-start:8px}.top .links a[aria-current="location"]{border-inline-start-color:#B69A60}}
+@media(min-width:721px) and (max-width:1050px){.top nav{min-height:76px;gap:14px;flex-wrap:wrap;padding:10px 0}.top .nav-cta{margin-inline-start:auto}.top .menu-toggle{display:grid;place-items:center;background:none;border:1px solid #ded9cb;width:42px;height:42px;border-radius:3px;color:#123D30;font-size:22px}.top .links{display:none;order:4;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 0}.top .links.open{display:flex}.top .links a{padding:10px 0;border-top:1px solid #ded9cb}}
+@media(prefers-reduced-motion:reduce){.top .links a{transition:none}}

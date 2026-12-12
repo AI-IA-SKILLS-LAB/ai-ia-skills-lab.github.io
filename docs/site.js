@@ -18,3 +18,6 @@ document.querySelectorAll('.copy-open').forEach(a=>a.addEventListener('click',()
  local.textContent='محاولة نسخ التعليمات كاملة…';
  copyText(skill,'skill').then(()=>{local.textContent=status.textContent;});
 }));
+
+// Highlight the current destination in the main navigation.
+(function(){const items=Array.from(document.querySelectorAll('#navLinks a'));function mark(){const h=location.hash;items.forEach(a=>{if(a.getAttribute('href')===h)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}window.addEventListener('hashchange',mark);mark();})();
