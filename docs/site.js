@@ -1,12 +1,80 @@
 
 const field=document.getElementById('skillText');field.value=skill;
 const status=document.getElementById('status');
-async function copyText(text,kind){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);}else{const t=document.createElement('textarea');t.value=text; t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error('copy');}status.textContent=kind==='sample'?'تم نسخ المثال. الصقه في التطبيق بعد تهيئة المهارة واطلب التحليل.':'تم نسخ التعليمات كاملة. الصقها في محادثة جديدة داخل تطبيقك المفضل، ثم أرسل محتوى الاجتماع.';}catch(e){if(kind==='sample'){const range=document.createRange();range.selectNodeContents(document.getElementById('sample'));window.getSelection().removeAllRanges();window.getSelection().addRange(range);}else{document.getElementById('instructions').open=true;field.focus();field.select();}status.textContent='تعذر النسخ التلقائي؛ انسخ النص المحدد يدويًا.';}}
-document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>copyText(skill,'skill')));document.getElementById('copySample').addEventListener('click',()=>copyText(document.getElementById('sample').textContent,'sample'));
+const copySuccess = 'تم نسخ التعليمات كاملة. الصقها في محادثة جديدة داخل تطبيقك المفضل، ثم أرسل محتوى الاجتماع.';
+const copyFailure = 'تعذر النسخ التلقائي؛ انسخ النص المحدد يدويًا.';
 
-const menu=document.getElementById('menuToggle'), links=document.getElementById('navLinks');menu.addEventListener('click',()=>{const on=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(on));menu.setAttribute('aria-label',on?'إغلاق القائمة':'فتح القائمة');});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','فتح القائمة');}));
-// Keep copy feedback beside the pressed control, including the example below the fold.
-document.querySelectorAll('.copy,#copySample').forEach(b=>b.addEventListener('click',()=>{const isSample=b.id==='copySample';const st=document.getElementById('status');const parent=b.parentElement; if(isSample){let s=parent.querySelector('.example-status');if(!s){s=document.createElement('span');s.className='example-status';s.setAttribute('role','status');s.style.fontSize='13px';parent.append(s);}setTimeout(()=>{s.textContent=st.textContent;},300);}}));
+function feedbackNextTo(button) {
+  let message = button.nextElementSibling;
+  if (!message?.classList.contains('copy-status')) {
+    message = document.createElement('p');
+    message.className = 'copy-status';
+    message.setAttribute('role', 'status');
+    button.insertAdjacentElement('afterend', message);
+  }
+  return message;
+}
+
+async function copyText(text, kind, button) {
+  const feedback = button ? feedbackNextTo(button) : null;
+  let result;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const temporary = document.createElement('textarea');
+      temporary.value = text;
+      temporary.style.position = 'fixed';
+      temporary.style.opacity = '0';
+      document.body.append(temporary);
+      try {
+        temporary.select();
+        if (!document.execCommand('copy')) throw Error('copy failed');
+      } finally {
+        temporary.remove();
+      }
+    }
+    result = kind === 'sample' ? 'تم نسخ المثال. الصقه في التطبيق بعد تهيئة المهارة واطلب التحليل.' : copySuccess;
+  } catch {
+    if (kind === 'sample') {
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById('sample'));
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+    } else {
+      document.getElementById('instructions').open = true;
+      field.focus({preventScroll:true});
+      field.select();
+    }
+    result = copyFailure;
+  }
+  if (feedback) feedback.textContent = result;
+  else status.textContent = result;
+  return result;
+}
+
+document.querySelectorAll('.copy').forEach(button =>
+  button.addEventListener('click', () => copyText(skill, 'skill', button))
+);
+document.getElementById('copySample').addEventListener('click', event =>
+  copyText(document.getElementById('sample').textContent, 'sample', event.currentTarget)
+);
+
+const menu = document.getElementById('menuToggle');
+const links = document.getElementById('navLinks');
+function setMenu(open) {
+  links.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+}
+menu.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && links.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
 
 const repository="https://github.com/AmrAllihyani/AI-IA-SKILLS-LAB";
 document.querySelectorAll(".repo-copy").forEach(b=>b.addEventListener("click",async()=>{let msg=b.parentElement.querySelector(".repo-status");if(!msg){msg=document.createElement("p");msg.className="repo-status";msg.setAttribute("role","status");b.insertAdjacentElement("afterend",msg);}try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(repository);}else{const t=document.createElement("textarea");t.value=repository;document.body.append(t);t.select();const ok=document.execCommand("copy");t.remove();if(!ok)throw Error("copy");}msg.textContent="تم نسخ رابط المكتبة. افتح كلاود وأضفه حسب الخطوات أدناه.";}catch(e){msg.textContent="انسخ هذا الرابط يدويًا: "+repository;}}));
@@ -16,7 +84,7 @@ document.querySelectorAll(".repo-copy").forEach(b=>b.addEventListener("click",as
 document.querySelectorAll('.copy-open').forEach(a=>a.addEventListener('click',()=>{
  const local=a.closest('.app').querySelector('.launch-status');
  local.textContent='محاولة نسخ التعليمات كاملة…';
- copyText(skill,'skill').then(()=>{local.textContent=status.textContent;});
+ copyText(skill,'skill').then(message=>{local.textContent=message;});
 }));
 
 // Highlight the current destination in the main navigation.
