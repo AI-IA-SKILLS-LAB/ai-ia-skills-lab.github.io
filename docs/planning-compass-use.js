@@ -5,11 +5,12 @@
  const anchors=[...document.querySelectorAll('[data-app]')];
  const fixed={version:'1.0',file:'skills/AIIA-002/v1.0/Planning-Compass-1.0.txt',sha256:'924dcf42dda63561734f4cd1f1d505a3905017092ff4d64a515d03d5557b9dcf'};
  const urls={chatgpt:'https://chatgpt.com/',gemini:'https://gemini.google.com/app',claude:'https://claude.ai/new'};
- const domains={chatgpt:['chatgpt.com'],gemini:['gemini.google.com','share.gemini.google'],claude:['claude.ai']};
+ const approvedRoutes=Object.freeze({chatgpt:'https://ai-ia-skills-lab.github.io/go/compass/chatgpt/',gemini:'https://ai-ia-skills-lab.github.io/go/compass/gemini/',claude:'https://ai-ia-skills-lab.github.io/go/compass/claude/'});
  let bytes,decoded;
  function write(s){status.textContent=s;}
  function lock(){bytes=undefined;decoded=undefined;copyButton.disabled=true;downloadButton.disabled=true;manual.hidden=true;field.value='';for(const a of anchors){a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1');}}
- function shareUrl(app,value){try{const u=new URL(value);return u.protocol==='https:'&&!u.port&&!u.username&&!u.password&&domains[app].includes(u.hostname)?u.href:null;}catch{return null;}}
+ // Verified here means the approved launch route, not professional quality or proof of full retrieval.
+ function shareUrl(app,value){return Object.hasOwn(approvedRoutes,app)&&value===approvedRoutes[app]?value:null;}
  function activate(a,url,label){a.href=url;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('aria-disabled');a.removeAttribute('tabindex');}
  async function load(){
   lock();
@@ -33,12 +34,12 @@
     const app=g.apps[k];if(!app||typeof app.verified!=='boolean')continue;
     // An unverified or invalid dedicated URL is never opened; an explicitly allowed neutral homepage may be used separately.
     const verified=app.verified===true&&typeof app.shareUrl==='string'?shareUrl(k,app.shareUrl):null;
-    if(verified){activate(a,verified,'فتح رابط المهارة');direct++;continue;}
+    if(verified){activate(a,verified,'ابدأ المحادثة');direct++;continue;}
     if(g.manualEnabled&&app.manualUrl===urls[k]){activate(a,urls[k],'فتح التطبيق');manualCount++;}
    }
    if(manualCount===0&&direct===0)write('تطابقت بصمة الملف. النسخ والتنزيل متاحان، ولا توجد وجهة تطبيق مفعلة.');
    else if(direct===0)write('تطابقت بصمة ملف الإصدار 1.0. النسخ والتنزيل متاحان؛ الروابط تفتح التطبيقات للتهيئة اليدوية فقط.');
-   else write('تطابقت بصمة الملف. روابط المهارة الموثقة والوجهات العامة المسموح بها محددة على الأزرار؛ لا يثبت ذلك اجتياز الاختبارات المهنية.');
+   else write('تطابقت بصمة الملف. تعرض الأزرار روابط التشغيل المعتمدة عند توفرها؛ والنسخ والتنزيل بدائل اختيارية. لا يثبت ذلك قراءة التعليمات كاملة داخل التطبيق أو اجتياز الاختبارات المهنية.');
   }catch(e){lock();write('تعذر التحقق من إعداد الإتاحة أو الإصدار أو بصمة الملف. جميع الخيارات مغلقة حفاظًا على سلامة التعليمات.');}
  }
  copyButton.addEventListener('click',async()=>{

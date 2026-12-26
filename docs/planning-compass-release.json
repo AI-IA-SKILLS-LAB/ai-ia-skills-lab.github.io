@@ -5,18 +5,18 @@
   "sha256": "924dcf42dda63561734f4cd1f1d505a3905017092ff4d64a515d03d5557b9dcf",
   "apps": {
     "chatgpt": {
-      "verified": false,
-      "shareUrl": null,
+      "verified": true,
+      "shareUrl": "https://ai-ia-skills-lab.github.io/go/compass/chatgpt/",
       "manualUrl": "https://chatgpt.com/"
     },
     "gemini": {
-      "verified": false,
-      "shareUrl": null,
+      "verified": true,
+      "shareUrl": "https://ai-ia-skills-lab.github.io/go/compass/gemini/",
       "manualUrl": "https://gemini.google.com/app"
     },
     "claude": {
-      "verified": false,
-      "shareUrl": null,
+      "verified": true,
+      "shareUrl": "https://ai-ia-skills-lab.github.io/go/compass/claude/",
       "manualUrl": "https://claude.ai/new"
     }
   },
