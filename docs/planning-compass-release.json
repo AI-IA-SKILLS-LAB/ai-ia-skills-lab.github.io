@@ -1,0 +1,24 @@
+{
+  "enabled": true,
+  "version": "1.0",
+  "file": "skills/AIIA-002/v1.0/Planning-Compass-1.0.txt",
+  "sha256": "924dcf42dda63561734f4cd1f1d505a3905017092ff4d64a515d03d5557b9dcf",
+  "apps": {
+    "chatgpt": {
+      "verified": false,
+      "shareUrl": null,
+      "manualUrl": "https://chatgpt.com/"
+    },
+    "gemini": {
+      "verified": false,
+      "shareUrl": null,
+      "manualUrl": "https://gemini.google.com/app"
+    },
+    "claude": {
+      "verified": false,
+      "shareUrl": null,
+      "manualUrl": "https://claude.ai/new"
+    }
+  },
+  "manualEnabled": true
+}
